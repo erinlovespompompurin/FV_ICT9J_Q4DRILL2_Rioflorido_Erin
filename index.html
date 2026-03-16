@@ -49,64 +49,67 @@
                 <summary><u>Instructions</u></summary>
                 <p id="message">Input the temperature and humidity, then click Check to see the heat index and its status</p>
             </details>
-            
-            <form>
-                <h2>Degree in °C</h2>
-                <input type="number" class="form-control mb-3" id="hi" placeholder="Input degree value">   
-                
-                <h2>Humidity in %</h2>
-                <input type="number" class="form-control mb-3" id="hi" placeholder="Input percentage value">       
 
-                <button type="button" class="btn btn-info" onclick="heatIndex()">Check</button>
+            <form>
+                <br>
+
+                <label>Degree in °C</label>
+                <input type="number" id="temp" class="form-control" placeholder="Input degree value">
+
+                <br>
+
+                <label>Humidity in %</label>
+                <input type="number" id="humidity" class="form-control" placeholder="Input percentage value">
+
+                <br>
+
+                <button class="btn btn-dark" onclick="heatIndex()">Check</button>
 
         </form>
         </div>
     </center>
 
     <script>
-        function heatIndex(){
+function heatIndex(){
 
-            let temp = parseFloat(document.getElementById("temp").value);
-            let humidity = parseFloat(document.getElementById("humid").value);
+let temp, humidity, HI, status;
 
-            let HI;
-            let status;
+temp = parseFloat(document.getElementById("temp").value);
+humidity = parseFloat(document.getElementById("humidity").value);
 
-            HI = temp + (0.33 * humidity) - 4;
-            status = "";
+HI = temp + (0.33 * humidity) - 4;
 
-            switch (true) {
+switch (true){
 
-            case (HI <= 27):
-                status = "Comfortable / Cool";
-                break;
+case (HI <= 27):
+status = "Comfortable / Cool";
+break;
 
-            case (HI >= 28 && HI <= 32):
-                status = "Warm";
-                break;
+case (HI >= 28 && HI <= 32):
+status = "Warm";
+break;
 
-            case (HI >= 33 && HI <= 37):
-                status = "Hot";
-                break;
+case (HI >= 33 && HI <= 37):
+status = "Hot";
+break;
 
-            case (HI >= 38 && HI <= 41):
-                status = "Very Hot / Caution";
-                break;
+case (HI >= 38 && HI <= 41):
+status = "Very Hot / Caution";
+break;
 
-            case (HI >= 42):
-                status = "Extreme Heat / Danger";
-                break;
+case (HI >= 42):
+status = "Extreme Heat / Danger";
+break;
 
-            default:
-                status = "Unknown Condition";
-        }
+default:
+status = "Unknown Condition";
 
-        alert("Heat Index:" + HI + "C Status" + status); 
+}
 
-        }
+alert("Heat Index: " + HI.toFixed(1) + "°C\nStatus: " + status);
 
-    
-    </script>
-    
+}
+</script>
+ 
 </body>
 </html>
